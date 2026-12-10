@@ -13,3 +13,14 @@ output/figure.png: code/03_create_figure.R data/derived/project_data.csv
 .PHONY: install
 install: 
 	Rscript -e "renv::restore(prompt = FALSE)"
+	
+.PHONY: final_proj_image docker_maclinux docker_windows
+
+final_proj_image: 
+	docker build -t jvanduyn1/final_proj_image .
+	
+docker_maclinux: 
+	docker run -v "$$(pwd)/report":/home/rstudio/project/report jvanduyn1/final_proj_image
+
+docker_windows: 
+	docker run -v "/$$(pwd)/report":/home/rstudio/project/report jvanduyn1/final_proj_image

@@ -20,22 +20,54 @@ The following packages are required:
 
 - gtsummary
 
-- rmarkdown
+- broom
 
-Run `make` in the terminal from the project root. This will produce `report.html`.
+- rmarkdown
 
 To synchronize the package repository, run `make install` in the terminal from the project root. This will restore each project package to the version specified in `renv.lock`.
 
-# Repo Contents
+Run `make` in the terminal from the project root. This will produce `report.html`.
 
+## Generating Report - Docker
+
+### Build Docker image
+
+To build the Docker image locally from the `Dockerfile`, run the following command in the terminal from the project root:
+
+``` bash
+make final_proj_image
+```
+
+### Create the report
+
+To generate the report using the pre-built Docker image from Docker Hub, run the corresponding `make` command for your operating system from the project root:
+
+- **macOS / Linux:**
+
+  ```         
+  make docker_maclinux
+  ```
+
+- **Windows:**
+
+  ```         
+  make docker_windows
+  ```
+
+This mounts a local directory called `report` to the container, performs the analysis, and saves the compiled report at `report/report.html`.
+
+## Repo Contents
+
+- `Dockerfile`: instructions for building the containerized R environment
+- `Makefile`: rules for building the report locally and running the Docker container
 - `report.Rmd`: final report, including an introduction, the research questions, a data cleaning summary, the table, the figure, and interpretation
-- `Makefile`: rules for building the report
+- `renv.lock` & `renv/`: package dependency lockfile and `renv` configuration
 - `code/01_clean_data.R`: reads and merges the raw data, cleans it, and adds the urban/rural indicator
 - `code/02_create_table.R`: creates the table (`output/table.rds`)
 - `code/03_create_figure.R`: creates the figure (`output/figure.png`)
 - `code/04_render_report.R`: renders the report (`report.html`)
 - `data/raw/`: original County Health Rankings data (ranked and additional, by year)
-  - The website splits the data into ranked and additional categories, so I merged these for each year.
+  - The website splits the data into ranked and additional categories, so these were merged for each year.
 - `data/derived/`: cleaned dataset
 - `output/`: generated table and figure
 

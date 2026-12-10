@@ -5,6 +5,7 @@ here::i_am(
 library(dplyr)
 library(labelled)
 library(gtsummary)
+library(broom)
 
 df_final <- read.csv("data/derived/project_data.csv")
 
